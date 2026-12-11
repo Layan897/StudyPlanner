@@ -9,6 +9,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import androidx.work.WorkManager
+import java.util.concurrent.TimeUnit
+import androidx.work.OneTimeWorkRequestBuilder
 
 class TodayViewModel(application: Application) :
     AndroidViewModel(application) {
@@ -48,6 +51,16 @@ class TodayViewModel(application: Application) :
             }
         }
     }
+    fun onRemindMe() {
+        val request = OneTimeWorkRequestBuilder<ReminderWorker>()
+            .setInitialDelay(10, TimeUnit.SECONDS)
+            .build()
+        WorkManager.getInstance(getApplication()).enqueue(request)
+        _uiState.update {
+            it.copy(message = "Reminder in 10 seconds. Close the app!")
+        }
+    }
+
 
     fun onMessageShown() {
         _uiState.update { it.copy(message = null) }

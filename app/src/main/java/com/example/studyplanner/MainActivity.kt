@@ -13,7 +13,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         enableEdgeToEdge()
-
+        createReminderChannel(this)
+        scheduleDailyReminder(this)
         setContent {
             StudyPlannerTheme {
                 TodayRoute()
